@@ -13,6 +13,7 @@ void load(DeviceConfig &cfg) {
   cfg.wifiSsid = prefs.getString("ssid", "");
   cfg.wifiPassword = prefs.getString("pass", "");
   cfg.apiBaseUrl = prefs.getString("apiUrl", "");
+  cfg.apiKey = prefs.getString("apiKey", "");
   prefs.end();
 }
 
@@ -21,6 +22,7 @@ void save(const DeviceConfig &cfg) {
   prefs.putString("ssid", cfg.wifiSsid);
   prefs.putString("pass", cfg.wifiPassword);
   prefs.putString("apiUrl", cfg.apiBaseUrl);
+  prefs.putString("apiKey", cfg.apiKey);
   prefs.end();
 }
 
@@ -31,7 +33,7 @@ void clear() {
 }
 
 bool isConfigured(const DeviceConfig &cfg) {
-  return cfg.wifiSsid.length() > 0 && cfg.apiBaseUrl.length() > 0;
+  return cfg.wifiSsid.length() > 0 && cfg.apiBaseUrl.length() > 0 && cfg.apiKey.length() > 0;
 }
 
 }

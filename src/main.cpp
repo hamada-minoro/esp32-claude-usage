@@ -50,7 +50,7 @@ void setup() {
     Serial.print("Consultando API em: ");
     Serial.println(deviceConfig.apiBaseUrl);
 
-    bool fetched = api_client::fetchUsage(deviceConfig.apiBaseUrl, usageData);
+    bool fetched = api_client::fetchUsage(deviceConfig.apiBaseUrl, deviceConfig.apiKey, usageData);
     Serial.println(fetched ? "Primeira consulta a API: OK" : "Primeira consulta a API: FALHOU");
   }
 
@@ -81,7 +81,7 @@ void loop() {
 
     if (usageData.wifiOk) {
       Serial.println("Consulta periodica a API: iniciando...");
-      bool fetched = api_client::fetchUsage(deviceConfig.apiBaseUrl, usageData);
+      bool fetched = api_client::fetchUsage(deviceConfig.apiBaseUrl, deviceConfig.apiKey, usageData);
       Serial.println(fetched ? "Consulta periodica a API: OK" : "Consulta periodica a API: FALHOU");
     } else {
       usageData.apiOk = false;

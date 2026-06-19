@@ -19,6 +19,8 @@ const char PAGE[] PROGMEM = R"HTML(
     <input name="password" type="password"><br><br>
     <label>URL da API</label><br>
     <input name="apiUrl" placeholder="http://192.168.0.25:3333" required><br><br>
+    <label>Chave da API (x-device-key)</label><br>
+    <input name="apiKey" required><br><br>
     <button type="submit">Salvar</button>
   </form>
 </body>
@@ -43,6 +45,7 @@ void start(DeviceConfig &cfg) {
     cfg.wifiSsid = server.arg("ssid");
     cfg.wifiPassword = server.arg("password");
     cfg.apiBaseUrl = server.arg("apiUrl");
+    cfg.apiKey = server.arg("apiKey");
 
     config::save(cfg);
 

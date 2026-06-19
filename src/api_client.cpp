@@ -19,10 +19,11 @@ String buildUsageUrl(const String &apiBaseUrl) {
 
 namespace api_client {
 
-bool fetchUsage(const String &apiBaseUrl, UsageData &outData) {
+bool fetchUsage(const String &apiBaseUrl, const String &apiKey, UsageData &outData) {
   HTTPClient http;
   http.begin(buildUsageUrl(apiBaseUrl));
   http.setTimeout(5000);
+  http.addHeader("x-device-key", apiKey);
 
   int statusCode = http.GET();
 

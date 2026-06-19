@@ -105,10 +105,13 @@ Use `Ctrl+C` para sair.
    - SSID do Wi-Fi de casa
    - Senha do Wi-Fi de casa
    - URL da API, por exemplo: `http://192.168.3.12:3333`
+   - Chave da API (`x-device-key`) — o mesmo valor de `DEVICE_API_KEY` configurado no `.env` da API
 
-   > Descubra o IP da máquina rodando a API com `hostname -I` (veja o [README da API](../api/README.md)).
+   > Descubra o IP da máquina rodando a API com `hostname -I` (veja o [README da API](../api/README.md)). A chave é **obrigatória**: sem ela (ou com valor errado), a API responde `401` e a tela de Status mostra `API ERRO`.
 
 5. Toque em "Salvar". O ESP32 reinicia e tenta conectar na rede de casa.
+
+> Os 4 campos (SSID, senha, URL da API e chave) são obrigatórios para o ESP32 considerar a configuração completa. Se faltar algum, o portal de configuração abre de novo no próximo boot.
 
 ## Botão físico
 
@@ -156,7 +159,7 @@ Marque conforme for validando no hardware físico:
 [ ] Sem configuração salva, LCD mostra "CONFIG WIFI / 192.168.4.1".
 [ ] Rede ClaudeMonitor-Setup aparece no celular.
 [ ] Página de configuração abre em http://192.168.4.1.
-[ ] Wi-Fi e URL da API são salvos ao clicar em "Salvar".
+[ ] Wi-Fi, URL da API e chave da API são salvos ao clicar em "Salvar".
 [ ] ESP32 reinicia sozinho após salvar.
 [ ] ESP32 conecta na rede Wi-Fi de casa.
 [ ] Tela de Sessão mostra percentual e barra corretos (compare com curl).
@@ -169,6 +172,7 @@ Marque conforme for validando no hardware físico:
 [ ] Sistema reconecta corretamente após reiniciar.
 [ ] Desligar a API faz a tela Status mostrar "API ERRO".
 [ ] Desligar o Wi-Fi do roteador faz a tela Status mostrar "WIFI ERRO".
+[ ] Chave da API errada/vazia faz a tela Status mostrar "API ERRO" (401 da API).
 ```
 
 ## Troubleshooting
@@ -181,6 +185,7 @@ Marque conforme for validando no hardware físico:
 | ESP32 não conecta no Wi-Fi | Senha errada ou sinal fraco — confirme no Serial Monitor |
 | ESP32 não acessa a API | IP errado, porta fechada, ou API escutando só em `localhost` (deve ser `0.0.0.0`) |
 | JSON não parseia | Payload da API mudou — confira contrato em `GET /usage` via curl |
+| API retorna 401 / tela mostra "API ERRO" mesmo com Wi-Fi OK | Chave digitada no portal não bate com `DEVICE_API_KEY` do `.env` da API — refaça a configuração (clique longo no botão) |
 
 Para reportar um problema, envie: comportamento esperado, comportamento atual, foto do display (se possível), log do Serial Monitor e resposta do `curl http://IP:3333/usage`.
 

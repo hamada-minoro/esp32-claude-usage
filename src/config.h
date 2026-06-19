@@ -24,6 +24,7 @@ struct DeviceConfig {
   String wifiSsid;
   String wifiPassword;
   String apiBaseUrl;
+  String apiKey;
 };
 
 namespace config {
